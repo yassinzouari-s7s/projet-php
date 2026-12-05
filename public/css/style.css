@@ -1,0 +1,17 @@
+:root { --brand: #e8590c; }
+body { background: #f6f6f8; }
+.brand-bg, .hero { background: linear-gradient(120deg, #e8590c, #f59f00); }
+.brand-text { color: var(--brand); }
+.btn-brand { background: var(--brand); color: #fff; }
+.btn-brand:hover { background: #c94a08; color: #fff; }
+.product-card { border: 0; box-shadow: 0 1px 4px rgb(0 0 0 / .08); transition: transform .2s, box-shadow .2s; }
+.product-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgb(0 0 0 / .12); }
+.product-card img, .cart-thumb { aspect-ratio: 1; object-fit: cover; }
+.cart-thumb { width: 56px; }
+.promo { position: absolute; top: .5rem; left: .5rem; }
+.auth-card { max-width: 420px; }
+.quantity-group { max-width: 320px; }
+.qty-input { width: 90px; }
+.shop-toast { position: fixed; right: 1rem; bottom: 1rem; padding: .75rem 1rem; border-radius: .5rem; color: #fff; background: #198754; opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 2000; }
+.shop-toast.show { opacity: 1; }
+.shop-toast.error { background: #dc3545; }
