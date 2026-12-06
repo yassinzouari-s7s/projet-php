@@ -1,5 +1,13 @@
 <?php require __DIR__ . '/nav.php' ?>
-<a class="btn btn-brand mb-3" href="<?= url('admin/products/form') ?>">+ Nouveau produit</a>
+<div class="d-flex flex-wrap justify-content-between gap-2 mb-3">
+  <a class="btn btn-brand" href="<?= url('admin/products/form') ?>">+ Nouveau produit</a>
+  <form method="get" action="index.php" class="d-flex gap-2">
+    <input type="hidden" name="r" value="admin/products">
+    <input type="search" class="form-control" name="q" placeholder="Nom ou référence" value="<?= e($q) ?>">
+    <button class="btn btn-outline-secondary">Rechercher</button>
+  </form>
+</div>
+<?php if (!$products): ?><p class="text-muted">Aucun produit trouvé.</p><?php endif ?>
 <div class="table-responsive">
 <table class="table align-middle bg-white">
   <thead><tr><th>Réf.</th><th>Désignation</th><th>Catégorie</th><th>Prix</th><th>Stock</th><th>Dispo</th><th>Promo</th><th></th></tr></thead>
@@ -20,3 +28,10 @@
   </tbody>
 </table>
 </div>
+<?php if ($pages > 1): ?>
+<nav aria-label="Pages"><ul class="pagination justify-content-center">
+  <?php for ($i = 1; $i <= $pages; $i++): ?>
+    <li class="page-item <?= $i === $page ? 'active' : '' ?>"><a class="page-link" href="<?= url('admin/products', ['q' => $q, 'page' => $i]) ?>"><?= $i ?></a></li>
+  <?php endfor ?>
+</ul></nav>
+<?php endif ?>

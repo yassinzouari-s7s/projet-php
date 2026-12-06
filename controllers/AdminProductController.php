@@ -5,7 +5,9 @@ final class AdminProductController extends Controller
 {
     public function index(): void
     {
-        $this->view('admin/products', ['products' => Product::search([], false)]);
+        $q = is_string($_GET['q'] ?? null) ? trim($_GET['q']) : '';
+        $result = Product::paginate(['q' => $q], (int) ($_GET['page'] ?? 1), 10, false);
+        $this->view('admin/products', $result + ['q' => $q]);
     }
 
     public function form(): void
@@ -28,6 +30,7 @@ final class AdminProductController extends Controller
             'description'  => post('description'),
             'stock'        => (int) post('stock'),
             'price'        => (float) str_replace(',', '.', post('price')),
+            'old_price'    => (float) str_replace(',', '.', post('old_price')) ?: null,
             'photo'        => $old['photo'] ?? 'default.svg',
             'is_available' => isset($_POST['is_available']) ? 1 : 0,
             'is_promo'     => isset($_POST['is_promo']) ? 1 : 0,

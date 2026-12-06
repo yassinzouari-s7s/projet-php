@@ -33,3 +33,6 @@ function post(string $key): string
     $v = $_POST[$key] ?? '';
     return is_string($v) ? trim($v) : '';
 }
+
+/** Nom de la boutique : réglable avec APP_NAME dans .env. */
+function shop_name(): string { return getenv('APP_NAME') ?: 'eShop'; }

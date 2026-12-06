@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 final class AdminOrderController extends Controller
 {
-    public function dashboard(): void { $this->view('admin/dashboard', ['stats' => Order::stats()]); }
+    public function dashboard(): void { $this->view('admin/dashboard', ['stats' => Order::stats(), 'top' => Order::topProducts()]); }
 
     public function index(): void { $this->view('admin/orders', ['orders' => Order::all()]); }
 
@@ -37,7 +37,7 @@ final class AdminOrderController extends Controller
             $sent = Mailer::send($o['email'], "Commande n° $id validée",
                 '<p>Bonjour ' . e($o['client']) . ",</p><p>Votre commande n° $id (" . price($o['total']) .
                 ') est validée. Livraison prévue le <b>' . e(date('d/m/Y', strtotime($date))) . '</b>.</p>');
-            flash($sent ? 'Commande validée, e-mail envoyé.' : "Commande validée. E-mail non envoyé (pas de serveur mail) : copie dans storage/mails/.", $sent ? 'success' : 'warning');
+            flash($sent ? 'Commande validée, e-mail envoyé.' : "Commande validée. E-mail non envoyé (vérifiez les réglages SMTP) : copie dans storage/mails/.", $sent ? 'success' : 'warning');
         } else {
             flash('Statut mis à jour.');
         }

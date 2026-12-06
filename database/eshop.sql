@@ -24,6 +24,7 @@ CREATE TABLE products (
   description TEXT,
   stock INT NOT NULL DEFAULT 0,
   price DECIMAL(10,3) NOT NULL,
+  old_price DECIMAL(10,3) NULL,
   photo VARCHAR(100) NOT NULL DEFAULT 'default.svg',
   is_available TINYINT NOT NULL DEFAULT 1,
   is_promo TINYINT NOT NULL DEFAULT 0,
@@ -67,3 +68,10 @@ INSERT INTO products (category_id, reference, name, description, stock, price, p
 INSERT INTO users (name, email, password, role) VALUES
  ('Administrateur', 'admin@eshop.tn', '$2y$10$LePXv5wCEJQz1HvGdF9ya.FV6AMOJCMZR5gdev6WiTP/heY6fWdmm', 'admin'),
  ('Client Démo', 'client@eshop.tn', '$2y$10$sA3cyPFMmsnBrT3rLlzRgeEJGpnQWGq3bjtHl7AVkyvbhzdjEKCL.', 'client');
+
+CREATE TABLE login_attempts (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  attempt_key CHAR(64) NOT NULL,
+  attempted_at INT NOT NULL,
+  INDEX (attempt_key, attempted_at)
+) ENGINE=InnoDB;

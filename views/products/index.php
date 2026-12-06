@@ -1,7 +1,20 @@
-<div class="hero rounded-4 p-4 p-md-5 mb-4 text-white">
-  <h1 class="fw-bold">Vos achats, livrés chez vous</h1>
-  <p class="mb-0">Découvrez nos produits et nos promotions.</p>
-</div>
+<?php if (!array_filter($filters) && $page === 1): // accueil uniquement ?>
+  <div class="hero rounded-4 p-4 p-md-5 mb-4 text-white">
+    <h1 class="display-6 fw-bold">Bienvenue chez <?= e(shop_name()) ?></h1>
+    <p class="lead">Découvrez nos produits et nos promotions.</p>
+    <a class="btn btn-light fw-semibold" href="<?= url('', ['promo' => 1]) ?>">Voir les promotions</a>
+  </div>
+  <div class="row g-3 mb-4">
+    <?php foreach ($categories as $c): ?>
+      <div class="col-6 col-md-4">
+        <a class="card card-body h-100 text-decoration-none product-card category-card" href="<?= url('', ['category' => $c['id']]) ?>">
+          <span class="h6 brand-text mb-1"><?= e($c['name']) ?></span>
+          <small class="text-muted"><?= e($c['description']) ?></small>
+        </a>
+      </div>
+    <?php endforeach ?>
+  </div>
+<?php endif ?>
 
 <form id="filters" class="row g-2 mb-4" method="get" action="index.php">
   <input type="hidden" name="r" value="">
@@ -37,7 +50,8 @@
         <div class="card-body d-flex flex-column">
           <small class="text-muted"><?= e($p['category']) ?></small>
           <a class="card-title h6 text-dark text-decoration-none" href="<?= url('product', ['id' => $p['id']]) ?>"><?= e($p['name']) ?></a>
-          <p class="fw-bold brand-text mt-auto"><?= price($p['price']) ?></p>
+          <p class="fw-bold brand-text mt-auto"><?= price($p['price']) ?>
+            <?php if ($p['is_promo'] && $p['old_price'] > $p['price']): ?><del class="old-price"><?= price($p['old_price']) ?></del><?php endif ?></p>
           <button class="btn btn-brand btn-sm add-to-cart" data-id="<?= $p['id'] ?>" <?= $p['stock'] < 1 ? 'disabled' : '' ?>><?= $p['stock'] < 1 ? 'Rupture' : 'Ajouter au panier' ?></button>
         </div>
       </div>
@@ -45,3 +59,9 @@
   <?php endforeach ?>
   <?php if (!$products): ?><p class="text-muted">Aucun produit trouvé.</p><?php endif ?>
 </div>
+
+<nav aria-label="Pages"><ul id="pagination" class="pagination justify-content-center mt-4">
+  <?php for ($i = 1; $pages > 1 && $i <= $pages; $i++): ?>
+    <li class="page-item <?= $i === $page ? 'active' : '' ?>"><a class="page-link" data-page="<?= $i ?>" href="<?= url('', array_filter($filters) + ['page' => $i]) ?>"><?= $i ?></a></li>
+  <?php endfor ?>
+</ul></nav>

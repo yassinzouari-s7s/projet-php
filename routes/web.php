@@ -13,9 +13,11 @@ $r->add('POST', 'register',       'UserController',    'register');
 $r->add('POST', 'logout',         'UserController',    'logout');
 $r->add('GET',  'cart',           'CartController',    'index');
 $r->add('POST', 'order/checkout', 'OrderController',   'checkout', 'client');
+$r->add('GET',  'order',          'OrderController',   'show',     'client');
 $r->add('GET',  'orders',         'OrderController',   'mine',     'client');
 
 // ---------- API REST (JSON, appelée en AJAX) ----------
+$r->add('GET',    'api/product',     'ProductController', 'apiShow');
 $r->add('GET',    'api/products',    'ProductController', 'apiList');
 $r->add('GET',    'api/check-email', 'UserController',    'apiCheckEmail');
 $r->add('GET',    'api/cart',        'CartController',    'apiShow');

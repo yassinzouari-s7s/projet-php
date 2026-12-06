@@ -83,6 +83,14 @@ final class Order
         }
     }
 
+    /** Les 5 produits les plus vendus (commandes validées ou livrées). */
+    public static function topProducts(): array
+    {
+        return Database::get()->query("SELECT i.product_name AS name, SUM(i.quantity) AS sold FROM order_items i
+            JOIN orders o ON o.id = i.order_id WHERE o.status IN ('validee', 'livree')
+            GROUP BY i.product_name ORDER BY sold DESC LIMIT 5")->fetchAll();
+    }
+
     public static function stats(): array
     {
         $one = static fn (string $sql) => Database::get()->query($sql)->fetchColumn();

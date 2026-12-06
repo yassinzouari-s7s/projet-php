@@ -9,11 +9,18 @@ final class UserController extends Controller
 
     public function login(): void
     {
-        $user = User::findByEmail(post('email'));
+        $email = post('email');
+        if (LoginAttempt::isBlocked($email)) {
+            flash('Trop de tentatives. Réessayez dans 15 minutes.', 'danger');
+            redirect('login');
+        }
+        $user = User::findByEmail($email);
         if (!$user || !password_verify((string) ($_POST['password'] ?? ''), $user['password'])) {
+            LoginAttempt::record($email);
             flash('E-mail ou mot de passe incorrect.', 'danger');
             redirect('login');
         }
+        LoginAttempt::clear($email);
         $this->connect($user);
     }
 

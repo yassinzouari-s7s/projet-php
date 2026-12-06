@@ -10,8 +10,9 @@
         <?php foreach ($categories as $c): ?><option value="<?= $c['id'] ?>" <?= ($p['category_id'] ?? 0) == $c['id'] ? 'selected' : '' ?>><?= e($c['name']) ?></option><?php endforeach ?>
       </select></div>
     <div class="col-md-3"><label class="form-label">Prix (DT)</label><input class="form-control" type="number" step="0.001" min="0.001" name="price" required value="<?= e($p['price'] ?? '') ?>"></div>
+    <div class="col-md-3"><label class="form-label">Ancien prix (si promo)</label><input class="form-control" type="number" step="0.001" min="0" name="old_price" value="<?= e($p['old_price'] ?? '') ?>"></div>
     <div class="col-md-3"><label class="form-label">Stock</label><input class="form-control" type="number" min="0" name="stock" required value="<?= e($p['stock'] ?? 0) ?>"></div>
-    <div class="col-md-6"><label class="form-label">Photo</label><input class="form-control" type="file" name="photo" accept="image/jpeg,image/png,image/webp"></div>
+    <div class="col-md-3"><label class="form-label">Photo</label><input class="form-control" type="file" name="photo" accept="image/jpeg,image/png,image/webp"></div>
     <div class="col-12"><label class="form-label">Description</label><textarea class="form-control" name="description" rows="3"><?= e($p['description'] ?? '') ?></textarea></div>
     <div class="col-12">
       <label class="me-3"><input type="checkbox" name="is_available" <?= ($p['is_available'] ?? 1) ? 'checked' : '' ?>> Disponible</label>

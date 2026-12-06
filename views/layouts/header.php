@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="csrf-token" content="<?= csrf_token() ?>">
-  <title>eShop</title>
+  <title><?= e(shop_name()) ?></title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
 </head>
 <body class="d-flex flex-column min-vh-100">
 <nav class="navbar navbar-expand-lg navbar-dark brand-bg sticky-top">
   <div class="container">
-    <a class="navbar-brand fw-bold" href="<?= url('') ?>">eShop</a>
+    <a class="navbar-brand fw-bold" href="<?= url('') ?>"><img src="images/logo.svg" alt="" width="32" height="32" class="me-2"><?= e(shop_name()) ?></a>
     <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
     <div class="collapse navbar-collapse" id="menu">
       <ul class="navbar-nav me-auto">

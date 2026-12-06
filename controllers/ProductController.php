@@ -16,7 +16,7 @@ final class ProductController extends Controller
     {
         $filters = $this->filters();
         $this->view('products/index', [
-            'products'   => Product::search($filters),
+            ...Product::paginate($filters, (int) ($_GET['page'] ?? 1)),
             'categories' => Category::all(),
             'filters'    => $filters,
         ]);
@@ -28,9 +28,19 @@ final class ProductController extends Controller
         $this->view('products/show', ['product' => $product]);
     }
 
+    /** GET api/product&id=1 : détail d'un produit (200) ou erreur (404). */
+    public function apiShow(): void
+    {
+        $product = Product::find((int) ($_GET['id'] ?? 0));
+        if (!$product || !$product['is_available']) {
+            $this->json(['error' => 'Produit introuvable'], 404);
+        }
+        $this->json(['product' => $product]);
+    }
+
     /** GET api/products : recherche instantanée. */
     public function apiList(): void
     {
-        $this->json(['products' => Product::search($this->filters())]);
+        $this->json(Product::paginate($this->filters(), (int) ($_GET['page'] ?? 1)));
     }
 }

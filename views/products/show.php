@@ -4,7 +4,8 @@
     <small class="text-muted"><?= e($product['category']) ?> · Réf. <?= e($product['reference']) ?></small>
     <h1 class="h3"><?= e($product['name']) ?></h1>
     <?php if ($product['is_promo']): ?><span class="badge text-bg-danger">Promo</span><?php endif ?>
-    <p class="h4 brand-text my-3"><?= price($product['price']) ?></p>
+    <p class="h4 brand-text my-3"><?= price($product['price']) ?>
+      <?php if ($product['is_promo'] && $product['old_price'] > $product['price']): ?><del class="old-price"><?= price($product['old_price']) ?></del><?php endif ?></p>
     <p><?= nl2br(e($product['description'])) ?></p>
     <?php if ($product['is_available'] && $product['stock'] > 0): ?>
       <p class="text-success">En stock : <?= (int) $product['stock'] ?></p>

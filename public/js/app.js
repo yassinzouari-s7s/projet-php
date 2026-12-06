@@ -73,28 +73,49 @@ if (filters) {
       el('div', { className: 'card-body d-flex flex-column' },
         el('small', { className: 'text-muted', textContent: p.category }),
         el('a', { href: link, className: 'card-title h6 text-dark text-decoration-none', textContent: p.name }),
-        el('p', { className: 'fw-bold brand-text mt-auto', textContent: money(p.price) }),
+        el('p', { className: 'fw-bold brand-text mt-auto', textContent: money(p.price) },
+          ...(Number(p.is_promo) && Number(p.old_price) > Number(p.price) ? [el('del', { className: 'old-price', textContent: money(p.old_price) })] : [])),
         button));
     if (Number(p.is_promo)) box.append(el('span', { className: 'badge text-bg-danger promo', textContent: 'Promo' }));
     return el('div', { className: 'col-6 col-md-4 col-lg-3' }, box);
   };
 
-  const search = async () => {
+  const pagination = document.getElementById('pagination');
+
+  const renderPages = (page, pages) => {
+    pagination.replaceChildren();
+    for (let i = 1; pages > 1 && i <= pages; i++) {
+      const link = el('a', { className: 'page-link', href: '#', textContent: i });
+      link.dataset.page = i;
+      pagination.append(el('li', { className: 'page-item' + (i === page ? ' active' : '') }, link));
+    }
+  };
+
+  const search = async (pageNumber = 1) => {
     const id = ++lastRequest;
     const params = Object.fromEntries(new FormData(filters));
     delete params.r;
+    params.page = pageNumber;
     try {
-      const { products } = await api('api/products', { params });
+      const { products, page, pages } = await api('api/products', { params });
       if (id !== lastRequest) return;   // une réponse plus récente est attendue
       grid.replaceChildren(...products.map(card));
+      renderPages(page, pages);
       if (!products.length) grid.append(el('p', { className: 'text-muted', textContent: 'Aucun produit trouvé.' }));
     } catch (error) {
       toast(error.message, true);
     }
   };
 
-  filters.addEventListener('input', debounce(search));
-  filters.addEventListener('submit', (e) => { e.preventDefault(); search(); });
+  const delayedSearch = debounce(() => search(1));
+  filters.addEventListener('input', delayedSearch);
+  pagination.addEventListener('click', (e) => {
+    const link = e.target.closest('[data-page]');
+    if (!link) return;
+    e.preventDefault();
+    search(Number(link.dataset.page));
+  });
+  filters.addEventListener('submit', (e) => { e.preventDefault(); search(1); });
 }
 
 /* ---------- 3. Page panier ---------- */
